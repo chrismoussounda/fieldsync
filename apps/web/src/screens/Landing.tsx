@@ -21,6 +21,7 @@ import { LANGUAGES, setLanguage, useLanguage } from "@/i18n";
 import { setTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import type { Session } from "../auth/session.ts";
+import { COMMIT, VERSION } from "../version.ts";
 import { Logo } from "./Logo.tsx";
 
 const LOGIN = "#/login";
@@ -223,9 +224,19 @@ export function Landing({ session }: { session: Session }) {
 			<footer className="border-t">
 				<div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-4 px-[clamp(1rem,4vw,3.5rem)] py-8 text-muted-foreground">
 					<p>{t("landing.footer")}</p>
-					<a href={SOURCE} target="_blank" rel="noreferrer">
-						{t("landing.source")}
-					</a>
+					<p className="flex flex-wrap gap-x-4">
+						<a href={SOURCE} target="_blank" rel="noreferrer">
+							{t("landing.source")}
+						</a>
+						<a
+							href={`${SOURCE}/releases/tag/v${VERSION}`}
+							target="_blank"
+							rel="noreferrer"
+						>
+							v{VERSION}
+							{COMMIT && ` · ${COMMIT}`}
+						</a>
+					</p>
 				</div>
 			</footer>
 		</div>
