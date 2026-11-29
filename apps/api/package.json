@@ -1,6 +1,6 @@
 {
 	"name": "@fieldsync/api",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"scripts": {
 		"start": "node src/main.ts",
 		"dev": "node --env-file=.env --watch src/main.ts",
